@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 function Home() {
   return (
     <div className="home-page">
@@ -14,9 +15,9 @@ function Home() {
             and start planning your academic future with CollegeConnect.
           </p>
 
-          <a href="/courses" className="hero-button">
+          <Link to="/courses" className="hero-button">
             Explore Courses →
-          </a>
+          </Link>
         </div>
       </section>
 
