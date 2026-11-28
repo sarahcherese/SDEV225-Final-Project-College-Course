@@ -1,16 +1,65 @@
-# React + Vite
+# SDEV225 Final Project: College Course Registration
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Team Name:** Final Fantasy
 
-Currently, two official plugins are available:
+## Project Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+CollegeConnect is a college course registration web application designed to help students explore available courses and manage their academic schedules.
 
-## React Compiler
+The application will support students and teachers through a centralized platform for course discovery and course management.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Current Development
 
-## Expanding the Oxlint configuration
+The initial frontend includes:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- A home page introducing CollegeConnect.
+- Navigation between application pages.
+- A course listing page with sample course information.
+- An Add Course page with a course information form layout.
+- An About page describing the application's purpose.
+- Consistent styling and responsive layout.
+
+## Technology Stack
+
+- React
+- JavaScript
+- HTML
+- CSS
+- React Router
+- Vite
+
+## Planned Features
+
+Future development is expected to include:
+
+- Student and teacher login.
+- Role-based access.
+- Teacher course creation, editing, and deletion.
+- Student course searching and registration.
+- Course dropping.
+- Student schedule viewing.
+- Backend and database integration.
+
+## Running the Project Locally
+
+1. Install [Node.js](https://nodejs.org/).
+2. Clone or download the project repository.
+3. Open a terminal in the project folder.
+4. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+5. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+6. Open the local URL provided by Vite in your browser.
+
+## Team
+
+**Final Fantasy**  
+SDEV225 Final Project
