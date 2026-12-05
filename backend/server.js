@@ -19,6 +19,11 @@ let courses = [
   }
 ];
 
+// ROOT ROUTE: Friendly message so Render doesn't show "Cannot GET /"
+app.get('/', (req, res) => {
+  res.send('CollegeConnect Backend API is running successfully! Access courses at /api/courses');
+});
+
 // READ: Get all courses
 app.get('/api/courses', (req, res) => {
   res.json(courses);
