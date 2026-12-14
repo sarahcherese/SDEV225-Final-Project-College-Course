@@ -1,27 +1,33 @@
+import { useEffect, useState } from "react";
+
 function Courses() {
-  const courses = [
-    {
-      number: "SDEV 255",
-      name: "Web Application Development",
-      subject: "Software Development",
-      credits: 3,
-      description: "Learn to develop modern web applications."
-    },
-    {
-      number: "SDEV 140",
-      name: "Introduction to Software Development",
-      subject: "Software Development",
-      credits: 3,
-      description: "Explore programming concepts and software development."
-    },
-    {
-      number: "MATH 136",
-      name: "College Algebra",
-      subject: "Mathematics",
-      credits: 3,
-      description: "Study algebraic concepts and mathematical problem solving."
+  const [courses, setCourses] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function fetchCourses() {
+      try {
+        const response = await fetch(
+          "https://sdev225-final-project-backend.onrender.com/api/courses"
+        );
+
+        if (!response.ok) {
+          throw new Error("Unable to load courses.");
+        }
+
+        const data = await response.json();
+
+        setCourses(Array.isArray(data) ? data : data.courses || []);
+      } catch (err) {
+        setError(err.message || "Something went wrong while loading courses.");
+      } finally {
+        setLoading(false);
+      }
     }
-  ];
+
+    fetchCourses();
+  }, []);
 
   return (
     <div className="page-container">
@@ -31,23 +37,38 @@ function Courses() {
         <p>Discover courses and find your next learning opportunity.</p>
       </section>
 
-      <div className="course-grid">
-        {courses.map((course) => (
-          <div className="course-card" key={course.number}>
-            <span className="course-subject">{course.subject}</span>
+      {loading && <p>Loading courses...</p>}
 
-            <h2>{course.name}</h2>
+      {error && <p className="login-error">{error}</p>}
 
-            <p className="course-number">{course.number}</p>
+      {!loading && !error && courses.length === 0 && (
+        <p>No courses are currently available.</p>
+      )}
 
-            <p>{course.description}</p>
+      {!loading && !error && courses.length > 0 && (
+        <div className="course-grid">
+          {courses.map((course, index) => (
+            <div
+              className="course-card"
+              key={course._id || course.id || course.number || course.courseNumber || index}
+            >
+              <span className="course-subject">{course.subject}</span>
 
-            <div className="course-footer">
-              <span>{course.credits} Credits</span>
+              <h2>{course.name || course.courseName}</h2>
+
+              <p className="course-number">
+                {course.number || course.courseNumber}
+              </p>
+
+              <p>{course.description}</p>
+
+              <div className="course-footer">
+                <span>{course.credits} Credits</span>
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

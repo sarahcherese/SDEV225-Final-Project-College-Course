@@ -446,3 +446,35 @@ main {
     grid-template-columns: 1fr;
   }
 }
+
+/* Teacher Course Management */
+
+.teacher-course-management {
+  margin-top: 45px;
+}
+
+.teacher-course-management h2 {
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.teacher-course-management > p {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.course-management-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.edit-course-card {
+  max-width: 650px;
+  margin: 35px auto 0;
+}
+
+.edit-course-card h2 {
+  color: var(--navy);
+  margin-bottom: 25px;
+}

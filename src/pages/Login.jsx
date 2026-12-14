@@ -1,39 +1,64 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const { login } = useAuth();
   const navigate = useNavigate();
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
     setError("");
+    setLoading(true);
 
-    // Temporary demonstration login.
-    // This will be replaced with backend authentication.
+    try {
+      const response = await fetch(
+        "https://sdev225-final-project-backend.onrender.com/api/auth/login",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email,
+            password,
+          }),
+        }
+      );
 
-    if (email === "teacher@example.com" && password === "password123") {
-      login({
-        email,
-        role: "teacher",
-      });
+      const data = await response.json();
 
-      navigate("/teacher-dashboard");
-    } else if (email === "student@example.com" && password === "password123") {
-      login({
-        email,
-        role: "student",
-      });
+      if (!response.ok) {
+        throw new Error(data.message || data.error || "Invalid email or password.");
+      }
 
-      navigate("/student-dashboard");
-    } else {
-      setError("Invalid email or password.");
+      if (!data.token || !data.user) {
+        throw new Error("The server returned an unexpected response.");
+      }
+
+      login(data.user, data.token);
+
+      if (data.user.role === "teacher") {
+        navigate("/teacher-dashboard");
+      } else if (data.user.role === "student") {
+        navigate("/student-dashboard");
+      } else {
+        throw new Error("Your account has an unrecognized role.");
+      }
+    } catch (err) {
+      setError(
+        err.message === "Failed to fetch"
+          ? "Unable to connect to the server. Please try again."
+          : err.message
+      );
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -73,13 +98,17 @@ function Login() {
 
           {error && <p className="login-error">{error}</p>}
 
-          <button type="submit" className="form-button">
-            Login
+          <button
+            type="submit"
+            className="form-button"
+            disabled={loading}
+          >
+            {loading ? "Logging in..." : "Login"}
           </button>
         </form>
 
         <p className="login-demo">
-          Temporary testing accounts:
+          Demo testing accounts:
           <br />
           Teacher: teacher@example.com
           <br />
