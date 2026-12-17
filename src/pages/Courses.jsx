@@ -1,9 +1,16 @@
 import { useEffect, useState } from "react";
+import { useAuth } from "../context/AuthContext";
+import { useCart } from "../context/CartContext";
 
 function Courses() {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
+  const [message, setMessage] = useState("");
+
+  const { user } = useAuth();
+  const { cart, addToCart } = useCart();
 
   useEffect(() => {
     async function fetchCourses() {
@@ -29,6 +36,23 @@ function Courses() {
     fetchCourses();
   }, []);
 
+  function handleAddToCart(course) {
+    addToCart(course);
+    setMessage(`${course.name || course.courseName} added to your cart.`);
+  }
+
+  const filteredCourses = courses.filter((course) => {
+    const name = course.name || course.courseName || "";
+    const number = course.number || course.courseNumber || "";
+
+    const search = searchTerm.toLowerCase();
+
+    return (
+      name.toLowerCase().includes(search) ||
+      String(number).toLowerCase().includes(search)
+    );
+  });
+
   return (
     <div className="page-container">
       <section className="page-header">
@@ -37,36 +61,75 @@ function Courses() {
         <p>Discover courses and find your next learning opportunity.</p>
       </section>
 
+      <div className="course-search">
+        <input
+          type="text"
+          placeholder="Search by course name or number..."
+          value={searchTerm}
+          onChange={(event) => setSearchTerm(event.target.value)}
+          aria-label="Search courses by name or number"
+        />
+      </div>
+
+      {message && (
+        <p className="success-message" role="status">
+          {message}
+        </p>
+      )}
+
       {loading && <p>Loading courses...</p>}
 
       {error && <p className="login-error">{error}</p>}
 
-      {!loading && !error && courses.length === 0 && (
-        <p>No courses are currently available.</p>
+      {!loading && !error && filteredCourses.length === 0 && (
+        <p>
+          {courses.length === 0
+            ? "No courses are currently available."
+            : "No courses match your search."}
+        </p>
       )}
 
-      {!loading && !error && courses.length > 0 && (
+      {!loading && !error && filteredCourses.length > 0 && (
         <div className="course-grid">
-          {courses.map((course, index) => (
-            <div
-              className="course-card"
-              key={course._id || course.id || course.number || course.courseNumber || index}
-            >
-              <span className="course-subject">{course.subject}</span>
+          {filteredCourses.map((course, index) => {
+            const courseId = course._id || course.id || course.number ||
+              course.courseNumber || index;
 
-              <h2>{course.name || course.courseName}</h2>
+            const alreadyAdded = cart.some(
+              (item) =>
+                (item._id || item.id || item.number || item.courseNumber) ===
+                courseId
+            );
 
-              <p className="course-number">
-                {course.number || course.courseNumber}
-              </p>
+            return (
+              <div className="course-card" key={courseId}>
+                <span className="course-subject">{course.subject}</span>
 
-              <p>{course.description}</p>
+                <h2>{course.name || course.courseName}</h2>
 
-              <div className="course-footer">
-                <span>{course.credits} Credits</span>
+                <p className="course-number">
+                  {course.number || course.courseNumber}
+                </p>
+
+                <p>{course.description}</p>
+
+                <div className="course-footer">
+                  <span>{course.credits} Credits</span>
+
+                  {user?.role === "student" && (
+                    <button
+                      type="button"
+                      className="course-cart-button"
+                      onClick={() => handleAddToCart(course)}
+                      disabled={alreadyAdded}
+                    >
+                      {alreadyAdded ? "Already in Cart" : "Add to Cart"}
+                    </button>
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

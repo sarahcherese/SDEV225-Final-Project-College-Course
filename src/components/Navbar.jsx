@@ -38,9 +38,19 @@ function Navbar() {
           )}
 
           {user?.role === "student" && (
-            <NavLink to="/student-dashboard">
-              Dashboard
-            </NavLink>
+            <>
+              <NavLink to="/student-dashboard">
+                Dashboard
+              </NavLink>
+
+              <NavLink to="/shopping-cart">
+                Shopping Cart
+              </NavLink>
+
+              <NavLink to="/student-schedule">
+                My Schedule
+              </NavLink>
+            </>
           )}
 
           {user?.role === "teacher" && (

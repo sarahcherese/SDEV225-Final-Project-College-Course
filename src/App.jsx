@@ -11,6 +11,9 @@ import About from "./pages/About";
 import Login from "./pages/Login";
 import StudentDashboard from "./pages/StudentDashboard";
 import TeacherDashboard from "./pages/TeacherDashboard";
+import ShoppingCart from "./pages/ShoppingCart";
+import { CartProvider } from "./context/CartContext";
+import StudentSchedule from "./pages/StudentSchedule";
 
 import "./App.css";
 
@@ -64,6 +67,24 @@ function AppRoutes() {
           />
 
           <Route
+            path="/shopping-cart"
+            element={
+              <ProtectedRoute requiredRole="student">
+                <ShoppingCart />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/student-schedule"
+            element={
+              <ProtectedRoute requiredRole="student">
+                <StudentSchedule />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
             path="/teacher-dashboard"
             element={
               <ProtectedRoute requiredRole="teacher">
@@ -80,9 +101,11 @@ function AppRoutes() {
 function App() {
   return (
     <AuthProvider>
-      <HashRouter>
-        <AppRoutes />
-      </HashRouter>
+      <CartProvider>
+        <HashRouter>
+          <AppRoutes />
+        </HashRouter>
+      </CartProvider>
     </AuthProvider>
   );
 }

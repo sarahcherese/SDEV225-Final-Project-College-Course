@@ -478,3 +478,98 @@ main {
   color: var(--navy);
   margin-bottom: 25px;
 }
+
+/* Student Course Shopping Cart */
+
+/* Course Search */
+.course-search {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto 30px;
+}
+
+.course-search input {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid #d5d5df;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.course-search input:focus {
+  border-color: #7663c9;
+  box-shadow: 0 0 0 3px rgba(118, 99, 201, 0.15);
+}
+
+/* Cart and Schedule Buttons */
+.course-cart-button,
+.course-remove-button {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.course-cart-button {
+  background: #7663c9;
+  color: white;
+}
+
+.course-cart-button:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.course-cart-button:disabled {
+  background: #aaa4c5;
+  cursor: not-allowed;
+}
+
+.course-remove-button {
+  background: #f5e5e8;
+  color: #a8324a;
+}
+
+.course-remove-button:hover {
+  background: #efd3d9;
+}
+
+/* Cart Information */
+.cart-count {
+  margin-bottom: 20px;
+  font-weight: 600;
+  color: #62558f;
+}
+
+.success-message {
+  margin: 15px auto;
+  padding: 12px 16px;
+  max-width: 600px;
+  border-radius: 8px;
+  background: #e5f5e9;
+  color: #246b3b;
+  text-align: center;
+}
+
+/* Student Schedule */
+.schedule-summary {
+  max-width: 600px;
+  margin: 0 auto 30px;
+  padding: 22px;
+  border-radius: 12px;
+  background: #f3f0fb;
+}
+
+.schedule-summary h2 {
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.schedule-summary p {
+  margin: 8px 0;
+}
