@@ -2,15 +2,22 @@ import { useEffect, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 
+function getCourseId(course) {
+  return String(
+    course.id ?? course._id ?? course.number ?? course.courseNumber
+  );
+}
+
 function Courses() {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [searchTerm, setSearchTerm] = useState("");
   const [message, setMessage] = useState("");
+  const [addingCourseId, setAddingCourseId] = useState(null);
 
   const { user } = useAuth();
-  const { cart, addToCart } = useCart();
+  const { cart, addToCart, error: cartError } = useCart();
 
   useEffect(() => {
     async function fetchCourses() {
@@ -36,15 +43,27 @@ function Courses() {
     fetchCourses();
   }, []);
 
-  function handleAddToCart(course) {
-    addToCart(course);
-    setMessage(`${course.name || course.courseName} added to your cart.`);
+  async function handleAddToCart(course) {
+    const courseId = getCourseId(course);
+
+    setMessage("");
+    setAddingCourseId(courseId);
+
+    try {
+      await addToCart(course);
+      setMessage(
+        `${course.name || course.courseName} added to your cart.`
+      );
+    } catch (err) {
+      setMessage(err.message || "Unable to add course to cart.");
+    } finally {
+      setAddingCourseId(null);
+    }
   }
 
   const filteredCourses = courses.filter((course) => {
     const name = course.name || course.courseName || "";
     const number = course.number || course.courseNumber || "";
-
     const search = searchTerm.toLowerCase();
 
     return (
@@ -77,6 +96,12 @@ function Courses() {
         </p>
       )}
 
+      {cartError && (
+        <p className="login-error" role="alert">
+          {cartError}
+        </p>
+      )}
+
       {loading && <p>Loading courses...</p>}
 
       {error && <p className="login-error">{error}</p>}
@@ -92,17 +117,14 @@ function Courses() {
       {!loading && !error && filteredCourses.length > 0 && (
         <div className="course-grid">
           {filteredCourses.map((course, index) => {
-            const courseId = course._id || course.id || course.number ||
-              course.courseNumber || index;
+            const courseId = getCourseId(course);
 
             const alreadyAdded = cart.some(
-              (item) =>
-                (item._id || item.id || item.number || item.courseNumber) ===
-                courseId
+              (item) => getCourseId(item) === courseId
             );
 
             return (
-              <div className="course-card" key={courseId}>
+              <div className="course-card" key={courseId || index}>
                 <span className="course-subject">{course.subject}</span>
 
                 <h2>{course.name || course.courseName}</h2>
@@ -121,9 +143,15 @@ function Courses() {
                       type="button"
                       className="course-cart-button"
                       onClick={() => handleAddToCart(course)}
-                      disabled={alreadyAdded}
+                      disabled={
+                        alreadyAdded || addingCourseId === courseId
+                      }
                     >
-                      {alreadyAdded ? "Already in Cart" : "Add to Cart"}
+                      {addingCourseId === courseId
+                        ? "Adding..."
+                        : alreadyAdded
+                          ? "Already in Cart"
+                          : "Add to Cart"}
                     </button>
                   )}
                 </div>
